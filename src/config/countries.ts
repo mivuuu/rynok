@@ -24,13 +24,13 @@ export interface CountryConfig {
       gdp: number;
       gdpPerCapita: number;
       population: number;
-      military: number;
-      lifeExpectancy: number;
-      happiness: number;
-      security: number;
-      education: number;
-      medicine: number;
-      iq: number;
+      military?: number;
+      lifeExpectancy?: number;
+      happiness?: number;
+      security?: number;
+      education?: number;
+      medicine?: number;
+      iq?: number;
     };
   };
   sensitivity: {
@@ -58,31 +58,14 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 250.00,
     sectors: ['tech', 'industry', 'resources', 'finance'],
     stats: {
-      gdpText: '$38,6 трлн',
-      gdpValueBillionUSD: 38600,
-      gdpPerCapitaUSD: 172900,
-      populationText: '223,3 млн',
-      populationMillion: 223.3,
+      gdpText: '$39,2 трлн',
+      gdpValueBillionUSD: 39200,
+      gdpPerCapitaUSD: 174100,
+      populationText: '225,1 млн',
+      populationMillion: 225.1,
       ranks: { gdp: 1, gdpPerCapita: 2, population: 1, military: 1, lifeExpectancy: 2, happiness: 7, security: 10, education: 1, medicine: 1, iq: 1 }
     },
     sensitivity: { inertia: 0.65, baseVolatility: 0.0009 }
-  },
-  VYN: {
-    ticker: 'VYN',
-    currencyName: 'Вейрон',
-    countryName: 'Аустра',
-    aliases: ['аустр', 'аустрой', 'аустру', 'аустры', 'austra', 'vyn', 'вейрон'],
-    basePrice: 180.00,
-    sectors: ['military', 'autarky'],
-    stats: {
-      gdpText: '$27,5 трлн',
-      gdpValueBillionUSD: 27500,
-      gdpPerCapitaUSD: 127100,
-      populationText: '216,4 млн',
-      populationMillion: 216.4,
-      ranks: { gdp: 2, gdpPerCapita: 4, population: 2, military: 2, lifeExpectancy: 10, happiness: 18, security: 23, education: 12, medicine: 7, iq: 7 }
-    },
-    sensitivity: { inertia: 0.70, baseVolatility: 0.0014 }
   },
   NEL: {
     ticker: 'NEL',
@@ -92,14 +75,31 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 175.00,
     sectors: ['tech', 'industry', 'finance', 'resources'],
     stats: {
-      gdpText: '$26,3 трлн',
-      gdpValueBillionUSD: 26300,
-      gdpPerCapitaUSD: 164600,
-      populationText: '159,8 млн',
-      populationMillion: 159.8,
-      ranks: { gdp: 3, gdpPerCapita: 3, population: 5, military: 3, lifeExpectancy: 4, happiness: 8, security: 11, education: 2, medicine: 2, iq: 2 }
+      gdpText: '$27,3 трлн',
+      gdpValueBillionUSD: 27300,
+      gdpPerCapitaUSD: 149900,
+      populationText: '182,1 млн',
+      populationMillion: 182.1,
+      ranks: { gdp: 2, gdpPerCapita: 3, population: 3, military: 3, lifeExpectancy: 4, happiness: 8, security: 11, education: 2, medicine: 2, iq: 2 }
     },
     sensitivity: { inertia: 0.70, baseVolatility: 0.0010 }
+  },
+  VYN: {
+    ticker: 'VYN',
+    currencyName: 'Вейрон',
+    countryName: 'Аустра',
+    aliases: ['аустр', 'аустрой', 'аустру', 'аустры', 'austra', 'vyn', 'вейрон'],
+    basePrice: 180.00,
+    sectors: ['military', 'autarky'],
+    stats: {
+      gdpText: '$21,8 трлн',
+      gdpValueBillionUSD: 21800,
+      gdpPerCapitaUSD: 102400,
+      populationText: '212,9 млн',
+      populationMillion: 212.9,
+      ranks: { gdp: 3, gdpPerCapita: 4, population: 2, military: 2, lifeExpectancy: 10, happiness: 18, security: 23, education: 12, medicine: 7, iq: 7 }
+    },
+    sensitivity: { inertia: 0.70, baseVolatility: 0.0014 }
   },
   VNG: {
     ticker: 'VNG',
@@ -109,12 +109,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 95.00,
     sectors: ['industry'],
     stats: {
-      gdpText: '$11,4 трлн',
-      gdpValueBillionUSD: 11400,
-      gdpPerCapitaUSD: 67700,
-      populationText: '168,4 млн',
-      populationMillion: 168.4,
-      ranks: { gdp: 4, gdpPerCapita: 5, population: 4, military: 5, lifeExpectancy: 13, happiness: 14, security: 17, education: 7, medicine: 4, iq: 3 }
+      gdpText: '$9,7 трлн',
+      gdpValueBillionUSD: 9700,
+      gdpPerCapitaUSD: 71600,
+      populationText: '135,5 млн',
+      populationMillion: 135.5,
+      ranks: { gdp: 4, gdpPerCapita: 5, population: 5, military: 5, lifeExpectancy: 13, happiness: 14, security: 17, education: 7, medicine: 4, iq: 3 }
     },
     sensitivity: { inertia: 0.85, baseVolatility: 0.0012 }
   },
@@ -126,31 +126,14 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 75.00,
     sectors: ['tech'],
     stats: {
-      gdpText: '$4,8 трлн',
-      gdpValueBillionUSD: 4800,
-      gdpPerCapitaUSD: 58000,
-      populationText: '82,7 млн',
-      populationMillion: 82.7,
-      ranks: { gdp: 5, gdpPerCapita: 6, population: 8, military: 9, lifeExpectancy: 3, happiness: 9, security: 9, education: 4, medicine: 3, iq: 5 }
+      gdpText: '$5,4 трлн',
+      gdpValueBillionUSD: 5400,
+      gdpPerCapitaUSD: 64300,
+      populationText: '84 млн',
+      populationMillion: 84,
+      ranks: { gdp: 5, gdpPerCapita: 6, population: 7, military: 9, lifeExpectancy: 3, happiness: 9, security: 9, education: 4, medicine: 3, iq: 5 }
     },
     sensitivity: { inertia: 0.90, baseVolatility: 0.0013 }
-  },
-  TVR: {
-    ticker: 'TVR',
-    currencyName: 'Тавер',
-    countryName: 'Просперия',
-    aliases: ['проспери', 'просперией', 'просперию', 'prosperia', 'tvr', 'тавер'],
-    basePrice: 60.00,
-    sectors: ['industry'],
-    stats: {
-      gdpText: '$3,7 трлн',
-      gdpValueBillionUSD: 3700,
-      gdpPerCapitaUSD: 20500,
-      populationText: '180,6 млн',
-      populationMillion: 180.6,
-      ranks: { gdp: 6, gdpPerCapita: 15, population: 3, military: 7, lifeExpectancy: 17, happiness: 13, security: 12, education: 16, medicine: 11, iq: 16 }
-    },
-    sensitivity: { inertia: 0.95, baseVolatility: 0.0014 }
   },
   OIL: {
     ticker: 'OIL',
@@ -160,14 +143,31 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 55.00,
     sectors: ['tech', 'industry'],
     stats: {
-      gdpText: '$3,2 трлн',
-      gdpValueBillionUSD: 3200,
-      gdpPerCapitaUSD: 47700,
-      populationText: '67,1 млн',
-      populationMillion: 67.1,
-      ranks: { gdp: 7, gdpPerCapita: 8, population: 9, military: 13, lifeExpectancy: 5, happiness: 1, security: 3, education: 3, medicine: 5, iq: 4 }
+      gdpText: '$3,5 трлн',
+      gdpValueBillionUSD: 3500,
+      gdpPerCapitaUSD: 51900,
+      populationText: '67,4 млн',
+      populationMillion: 67.4,
+      ranks: { gdp: 6, gdpPerCapita: 8, population: 9, military: 13, lifeExpectancy: 5, happiness: 1, security: 3, education: 3, medicine: 5, iq: 4 }
     },
     sensitivity: { inertia: 0.95, baseVolatility: 0.0013 }
+  },
+  ADM: {
+    ticker: 'ADM',
+    currencyName: 'Адлермарка',
+    countryName: 'Аурумберг',
+    aliases: ['аурумберг', 'aurumberg', 'адлермарк', 'adlermark', 'adm'],
+    basePrice: 50.00,
+    sectors: ['industry', 'resources'],
+    stats: {
+      gdpText: '$2,8 трлн',
+      gdpValueBillionUSD: 2800,
+      gdpPerCapitaUSD: 20300,
+      populationText: '138,2 млн',
+      populationMillion: 138.2,
+      ranks: { gdp: 7, gdpPerCapita: 18, population: 4 }
+    },
+    sensitivity: { inertia: 1.00, baseVolatility: 0.0014 }
   },
   VTN: {
     ticker: 'VTN',
@@ -177,12 +177,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 45.00,
     sectors: ['military'],
     stats: {
-      gdpText: '$2,6 трлн',
-      gdpValueBillionUSD: 2600,
-      gdpPerCapitaUSD: 30800,
-      populationText: '84,5 млн',
-      populationMillion: 84.5,
-      ranks: { gdp: 8, gdpPerCapita: 11, population: 7, military: 4, lifeExpectancy: 12, happiness: 23, security: 22, education: 19, medicine: 19, iq: 6 }
+      gdpText: '$2,7 трлн',
+      gdpValueBillionUSD: 2700,
+      gdpPerCapitaUSD: 32300,
+      populationText: '83,7 млн',
+      populationMillion: 83.7,
+      ranks: { gdp: 8, gdpPerCapita: 12, population: 8, military: 4, lifeExpectancy: 12, happiness: 23, security: 22, education: 19, medicine: 19, iq: 6 }
     },
     sensitivity: { inertia: 1.00, baseVolatility: 0.0018 }
   },
@@ -194,11 +194,11 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 35.00,
     sectors: ['resources', 'agriculture'],
     stats: {
-      gdpText: '$1,8 трлн',
-      gdpValueBillionUSD: 1800,
-      gdpPerCapitaUSD: 36700,
-      populationText: '49,1 млн',
-      populationMillion: 49.1,
+      gdpText: '$2 трлн',
+      gdpValueBillionUSD: 2000,
+      gdpPerCapitaUSD: 40500,
+      populationText: '49,4 млн',
+      populationMillion: 49.4,
       ranks: { gdp: 9, gdpPerCapita: 10, population: 14, military: 8, lifeExpectancy: 14, happiness: 10, security: 13, education: 10, medicine: 6, iq: 12 }
     },
     sensitivity: { inertia: 1.05, baseVolatility: 0.0015 }
@@ -211,12 +211,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 30.00,
     sectors: ['resources', 'agriculture'],
     stats: {
-      gdpText: '$1,4 трлн',
-      gdpValueBillionUSD: 1400,
-      gdpPerCapitaUSD: 27300,
-      populationText: '51,3 млн',
-      populationMillion: 51.3,
-      ranks: { gdp: 10, gdpPerCapita: 13, population: 13, military: 10, lifeExpectancy: 18, happiness: 15, security: 16, education: 17, medicine: 17, iq: 15 }
+      gdpText: '$1,7 трлн',
+      gdpValueBillionUSD: 1700,
+      gdpPerCapitaUSD: 32800,
+      populationText: '51,9 млн',
+      populationMillion: 51.9,
+      ranks: { gdp: 10, gdpPerCapita: 11, population: 12, military: 10, lifeExpectancy: 18, happiness: 15, security: 16, education: 17, medicine: 17, iq: 15 }
     },
     sensitivity: { inertia: 1.10, baseVolatility: 0.0016 }
   },
@@ -228,12 +228,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 22.00,
     sectors: ['industry'],
     stats: {
-      gdpText: '$970 млрд',
-      gdpValueBillionUSD: 970,
-      gdpPerCapitaUSD: 15300,
+      gdpText: '$1,1 трлн',
+      gdpValueBillionUSD: 1100,
+      gdpPerCapitaUSD: 17300,
       populationText: '63,6 млн',
       populationMillion: 63.6,
-      ranks: { gdp: 11, gdpPerCapita: 19, population: 10, military: 11, lifeExpectancy: 16, happiness: 16, security: 14, education: 11, medicine: 16, iq: 13 }
+      ranks: { gdp: 11, gdpPerCapita: 21, population: 10, military: 11, lifeExpectancy: 16, happiness: 16, security: 14, education: 11, medicine: 16, iq: 13 }
     },
     sensitivity: { inertia: 1.15, baseVolatility: 0.0015 }
   },
@@ -245,14 +245,31 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 18.00,
     sectors: ['autarky'],
     stats: {
-      gdpText: '$925 млрд',
-      gdpValueBillionUSD: 925,
+      gdpText: '$935 млрд',
+      gdpValueBillionUSD: 935,
       gdpPerCapitaUSD: 8900,
-      populationText: '104,3 млн',
-      populationMillion: 104.3,
-      ranks: { gdp: 12, gdpPerCapita: 20, population: 6, military: 6, lifeExpectancy: 19, happiness: 17, security: 15, education: 18, medicine: 18, iq: 19 }
+      populationText: '104,8 млн',
+      populationMillion: 104.8,
+      ranks: { gdp: 12, gdpPerCapita: 22, population: 6, military: 6, lifeExpectancy: 19, happiness: 17, security: 15, education: 18, medicine: 18, iq: 19 }
     },
     sensitivity: { inertia: 1.20, baseVolatility: 0.0017 }
+  },
+  PRN: {
+    ticker: 'PRN',
+    currencyName: 'Проционская прона',
+    countryName: 'Процион',
+    aliases: ['процион', 'procyon', 'prn'],
+    basePrice: 18.00,
+    sectors: ['industry', 'finance'],
+    stats: {
+      gdpText: '$780 млрд',
+      gdpValueBillionUSD: 780,
+      gdpPerCapitaUSD: 18500,
+      populationText: '42,2 млн',
+      populationMillion: 42.2,
+      ranks: { gdp: 13, gdpPerCapita: 19, population: 15 }
+    },
+    sensitivity: { inertia: 1.20, baseVolatility: 0.0016 }
   },
   FRT: {
     ticker: 'FRT',
@@ -262,12 +279,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 16.00,
     sectors: ['agriculture', 'industry'],
     stats: {
-      gdpText: '$740 млрд',
-      gdpValueBillionUSD: 740,
-      gdpPerCapitaUSD: 20200,
-      populationText: '36,6 млн',
-      populationMillion: 36.6,
-      ranks: { gdp: 13, gdpPerCapita: 17, population: 16, military: 17, lifeExpectancy: 9, happiness: 6, security: 8, education: 8, medicine: 10, iq: 17 }
+      gdpText: '$765 млрд',
+      gdpValueBillionUSD: 765,
+      gdpPerCapitaUSD: 20800,
+      populationText: '36,8 млн',
+      populationMillion: 36.8,
+      ranks: { gdp: 14, gdpPerCapita: 17, population: 17, military: 17, lifeExpectancy: 9, happiness: 6, security: 8, education: 8, medicine: 10, iq: 17 }
     },
     sensitivity: { inertia: 1.20, baseVolatility: 0.0015 }
   },
@@ -279,12 +296,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 32.00,
     sectors: ['finance'],
     stats: {
-      gdpText: '$630 млрд',
-      gdpValueBillionUSD: 630,
-      gdpPerCapitaUSD: 29600,
-      populationText: '21,3 млн',
-      populationMillion: 21.3,
-      ranks: { gdp: 14, gdpPerCapita: 12, population: 17, military: 14, lifeExpectancy: 8, happiness: 5, security: 4, education: 5, medicine: 8, iq: 8 }
+      gdpText: '$680 млрд',
+      gdpValueBillionUSD: 680,
+      gdpPerCapitaUSD: 31800,
+      populationText: '21,4 млн',
+      populationMillion: 21.4,
+      ranks: { gdp: 15, gdpPerCapita: 13, population: 18, military: 14, lifeExpectancy: 8, happiness: 5, security: 4, education: 5, medicine: 8, iq: 8 }
     },
     sensitivity: { inertia: 1.15, baseVolatility: 0.0014 }
   },
@@ -296,12 +313,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 40.00,
     sectors: ['finance'],
     stats: {
-      gdpText: '$315 млрд',
-      gdpValueBillionUSD: 315,
-      gdpPerCapitaUSD: 175000,
-      populationText: '1,8 млн',
-      populationMillion: 1.8,
-      ranks: { gdp: 15, gdpPerCapita: 1, population: 22, military: 22, lifeExpectancy: 7, happiness: 4, security: 2, education: 6, medicine: 9, iq: 11 }
+      gdpText: '$355 млрд',
+      gdpValueBillionUSD: 355,
+      gdpPerCapitaUSD: 177500,
+      populationText: '2 млн',
+      populationMillion: 2,
+      ranks: { gdp: 16, gdpPerCapita: 1, population: 24, military: 22, lifeExpectancy: 7, happiness: 4, security: 2, education: 6, medicine: 9, iq: 11 }
     },
     sensitivity: { inertia: 1.10, baseVolatility: 0.0016 }
   },
@@ -313,12 +330,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 12.00,
     sectors: ['tech', 'resources'],
     stats: {
-      gdpText: '$280 млрд',
-      gdpValueBillionUSD: 280,
-      gdpPerCapitaUSD: 15900,
-      populationText: '17,6 млн',
-      populationMillion: 17.6,
-      ranks: { gdp: 16, gdpPerCapita: 18, population: 18, military: 18, lifeExpectancy: 11, happiness: 3, security: 7, education: 13, medicine: 13, iq: 9 }
+      gdpText: '$320 млрд',
+      gdpValueBillionUSD: 320,
+      gdpPerCapitaUSD: 18100,
+      populationText: '17,7 млн',
+      populationMillion: 17.7,
+      ranks: { gdp: 17, gdpPerCapita: 20, population: 19, military: 18, lifeExpectancy: 11, happiness: 3, security: 7, education: 13, medicine: 13, iq: 9 }
     },
     sensitivity: { inertia: 1.25, baseVolatility: 0.0017 }
   },
@@ -330,12 +347,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 10.00,
     sectors: ['industry'],
     stats: {
-      gdpText: '$240 млрд',
-      gdpValueBillionUSD: 240,
-      gdpPerCapitaUSD: 6300,
+      gdpText: '$300 млрд',
+      gdpValueBillionUSD: 300,
+      gdpPerCapitaUSD: 7800,
       populationText: '38,4 млн',
       populationMillion: 38.4,
-      ranks: { gdp: 17, gdpPerCapita: 21, population: 15, military: 16, lifeExpectancy: 15, happiness: 12, security: 6, education: 15, medicine: 14, iq: 18 }
+      ranks: { gdp: 18, gdpPerCapita: 23, population: 16, military: 16, lifeExpectancy: 15, happiness: 12, security: 6, education: 15, medicine: 14, iq: 18 }
     },
     sensitivity: { inertia: 1.30, baseVolatility: 0.0018 }
   },
@@ -347,12 +364,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 25.00,
     sectors: ['agriculture', 'finance'],
     stats: {
-      gdpText: '$190 млрд',
-      gdpValueBillionUSD: 190,
-      gdpPerCapitaUSD: 44200,
-      populationText: '4,3 млн',
-      populationMillion: 4.3,
-      ranks: { gdp: 18, gdpPerCapita: 9, population: 20, military: 19, lifeExpectancy: 1, happiness: 2, security: 1, education: 14, medicine: 12, iq: 10 }
+      gdpText: '$215 млрд',
+      gdpValueBillionUSD: 215,
+      gdpPerCapitaUSD: 47800,
+      populationText: '4,5 млн',
+      populationMillion: 4.5,
+      ranks: { gdp: 19, gdpPerCapita: 9, population: 22, military: 19, lifeExpectancy: 1, happiness: 2, security: 1, education: 14, medicine: 12, iq: 10 }
     },
     sensitivity: { inertia: 1.15, baseVolatility: 0.0012 }
   },
@@ -364,31 +381,31 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 4.50,
     sectors: ['autarky'],
     stats: {
-      gdpText: '$155 млрд',
-      gdpValueBillionUSD: 155,
-      gdpPerCapitaUSD: 2900,
-      populationText: '53,2 млн',
-      populationMillion: 53.2,
-      ranks: { gdp: 19, gdpPerCapita: 22, population: 12, military: 12, lifeExpectancy: 23, happiness: 22, security: 21, education: 23, medicine: 23, iq: 23 }
+      gdpText: '$160 млрд',
+      gdpValueBillionUSD: 160,
+      gdpPerCapitaUSD: 3100,
+      populationText: '51,7 млн',
+      populationMillion: 51.7,
+      ranks: { gdp: 20, gdpPerCapita: 24, population: 13, military: 12, lifeExpectancy: 23, happiness: 22, security: 21, education: 23, medicine: 23, iq: 23 }
     },
     sensitivity: { inertia: 1.45, baseVolatility: 0.0024 }
   },
-  TGR: {
-    ticker: 'TGR',
-    currencyName: 'Тангар',
-    countryName: 'Пагристан',
-    aliases: ['пагристан', 'пагристана', 'пагристану', 'pagristan', 'tgr', 'тангар'],
-    basePrice: 3.00,
-    sectors: ['autarky'],
+  TSH: {
+    ticker: 'TSH',
+    currencyName: 'Торшиллинг',
+    countryName: 'Тория',
+    aliases: ['тория', 'тории', 'торию', 'торией', 'торийск', 'toria', 'thoria', 'торшиллинг', 'tsh'],
+    basePrice: 10.00,
+    sectors: ['resources', 'military'],
     stats: {
-      gdpText: '$105 млрд',
-      gdpValueBillionUSD: 105,
-      gdpPerCapitaUSD: 1900,
-      populationText: '56,4 млн',
-      populationMillion: 56.4,
-      ranks: { gdp: 20, gdpPerCapita: 23, population: 11, military: 15, lifeExpectancy: 22, happiness: 21, security: 20, education: 22, medicine: 22, iq: 22 }
+      gdpText: '$155 млрд',
+      gdpValueBillionUSD: 155,
+      gdpPerCapitaUSD: 25800,
+      populationText: '6 млн',
+      populationMillion: 6,
+      ranks: { gdp: 21, gdpPerCapita: 15, population: 20 }
     },
-    sensitivity: { inertia: 1.50, baseVolatility: 0.0025 }
+    sensitivity: { inertia: 1.30, baseVolatility: 0.0018 }
   },
   NVR: {
     ticker: 'NVR',
@@ -398,14 +415,31 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 5.50,
     sectors: ['industry'],
     stats: {
-      gdpText: '$95 млрд',
-      gdpValueBillionUSD: 95,
-      gdpPerCapitaUSD: 20200,
-      populationText: '4,7 млн',
-      populationMillion: 4.7,
-      ranks: { gdp: 21, gdpPerCapita: 16, population: 19, military: 20, lifeExpectancy: 20, happiness: 19, security: 19, education: 20, medicine: 20, iq: 20 }
+      gdpText: '$100 млрд',
+      gdpValueBillionUSD: 100,
+      gdpPerCapitaUSD: 22200,
+      populationText: '4,5 млн',
+      populationMillion: 4.5,
+      ranks: { gdp: 22, gdpPerCapita: 16, population: 21, military: 20, lifeExpectancy: 20, happiness: 19, security: 19, education: 20, medicine: 20, iq: 20 }
     },
     sensitivity: { inertia: 1.35, baseVolatility: 0.0020 }
+  },
+  TGR: {
+    ticker: 'TGR',
+    currencyName: 'Тангар',
+    countryName: 'Пагристан',
+    aliases: ['пагристан', 'пагристана', 'пагристану', 'pagristan', 'tgr', 'тангар'],
+    basePrice: 3.00,
+    sectors: ['autarky'],
+    stats: {
+      gdpText: '$95 млрд',
+      gdpValueBillionUSD: 95,
+      gdpPerCapitaUSD: 1700,
+      populationText: '54,3 млн',
+      populationMillion: 54.3,
+      ranks: { gdp: 23, gdpPerCapita: 25, population: 11, military: 15, lifeExpectancy: 22, happiness: 21, security: 20, education: 22, medicine: 22, iq: 22 }
+    },
+    sensitivity: { inertia: 1.50, baseVolatility: 0.0025 }
   },
   SVR: {
     ticker: 'SVR',
@@ -415,12 +449,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 5.00,
     sectors: ['industry'],
     stats: {
-      gdpText: '$80 млрд',
-      gdpValueBillionUSD: 80,
-      gdpPerCapitaUSD: 23500,
-      populationText: '3,4 млн',
-      populationMillion: 3.4,
-      ranks: { gdp: 22, gdpPerCapita: 14, population: 21, military: 21, lifeExpectancy: 21, happiness: 20, security: 18, education: 21, medicine: 21, iq: 21 }
+      gdpText: '$90 млрд',
+      gdpValueBillionUSD: 90,
+      gdpPerCapitaUSD: 28100,
+      populationText: '3,2 млн',
+      populationMillion: 3.2,
+      ranks: { gdp: 24, gdpPerCapita: 14, population: 23, military: 21, lifeExpectancy: 21, happiness: 20, security: 18, education: 21, medicine: 21, iq: 21 }
     },
     sensitivity: { inertia: 1.35, baseVolatility: 0.0020 }
   },
@@ -432,12 +466,12 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     basePrice: 8.50,
     sectors: ['agriculture'],
     stats: {
-      gdpText: '$50 млрд',
-      gdpValueBillionUSD: 50,
-      gdpPerCapitaUSD: 53800,
-      populationText: '930 тыс.',
-      populationMillion: 0.93,
-      ranks: { gdp: 23, gdpPerCapita: 7, population: 23, military: 23, lifeExpectancy: 6, happiness: 11, security: 5, education: 9, medicine: 15, iq: 14 }
+      gdpText: '$55 млрд',
+      gdpValueBillionUSD: 55,
+      gdpPerCapitaUSD: 58900,
+      populationText: '933 тыс.',
+      populationMillion: 0.933,
+      ranks: { gdp: 25, gdpPerCapita: 7, population: 25, military: 23, lifeExpectancy: 6, happiness: 11, security: 5, education: 9, medicine: 15, iq: 14 }
     },
     sensitivity: { inertia: 1.25, baseVolatility: 0.0018 }
   }

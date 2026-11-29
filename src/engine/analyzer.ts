@@ -21,7 +21,9 @@ export interface AnalysisResult {
  */
 export function buildGroqSystemPrompt(): string {
   const countryBriefs = Object.values(COUNTRIES).map((c: CountryConfig) => {
-    return `- ${c.countryName} (Валюта: ${c.currencyName}, Тикер: ${c.ticker}): ВВП ${c.stats.gdpText}, Ранг армии #${c.stats.ranks.military}, Профили: [${c.sectors.join(', ')}]. Чувствительность: x${c.sensitivity.inertia}.`;
+    const militaryRank = c.stats.ranks.military;
+    const military = militaryRank === undefined ? '' : `, Ранг армии #${militaryRank}`;
+    return `- ${c.countryName} (Валюта: ${c.currencyName}, Тикер: ${c.ticker}): ВВП ${c.stats.gdpText}${military}, Профили: [${c.sectors.join(', ')}]. Чувствительность: x${c.sensitivity.inertia}.`;
   }).join('\n');
 
   return `Ты — ведущий финансовый аналитик и геополитический казначей в ролевой игре (RP).
@@ -29,7 +31,7 @@ export function buildGroqSystemPrompt(): string {
 
 ВАЖНЕЙШИЕ ПРАВИЛА ЛОРА:
 1. "Эфириум" (ETH) — это НЕ криптовалюта, а ОФИЦИАЛЬНАЯ НАЦИОНАЛЬНАЯ ФИАТНАЯ ВАЛЮТА Люменарии (Lumenaria). Любое событие в Люменарии влияет на ETH.
-2. В мире существует ровно 23 государства:
+2. Государства с активными валютами (${Object.keys(COUNTRIES).length}):
 ${countryBriefs}
 
 ПРАВИЛА ОЦЕНКИ И ДИНАМИКИ:

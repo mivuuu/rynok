@@ -1,5 +1,5 @@
-import { COUNTRIES, SECTOR_LABELS } from './countries_data.js';
-import { calculateExactPrice, generateCandles } from './engine.js';
+import { COUNTRIES, SECTOR_LABELS } from './countries_data.js?v=2.7';
+import { calculateExactPrice, generateCandles } from './engine.js?v=2.7';
 
 class RynokTerminal {
   constructor() {
@@ -302,9 +302,7 @@ class RynokTerminal {
       }
     }
 
-    if (markers.length > 0) {
-      this.candleSeries.setMarkers(markers.sort((a, b) => a.time - b.time));
-    }
+    this.candleSeries.setMarkers(markers.sort((a, b) => a.time - b.time));
 
     this.chart.timeScale().fitContent();
   }
@@ -316,7 +314,7 @@ class RynokTerminal {
     let maxGainTicker = null;
     let maxGainPct = -Infinity;
 
-    // 1. Calculate live prices for ALL 23 currencies
+    // 1. Calculate live prices for all active currencies
     for (const [ticker, country] of Object.entries(COUNTRIES)) {
       const record = this.marketState.currencies[ticker];
       if (!record) continue;
@@ -413,7 +411,7 @@ class RynokTerminal {
     const listEl = document.getElementById('currencyList');
     if (!listEl) return;
 
-    // Sort by GDP Rank (1 to 23)
+    // Sort by GDP rank
     const sorted = Object.values(COUNTRIES).sort((a, b) => a.stats.ranks.gdp - b.stats.ranks.gdp);
 
     listEl.innerHTML = sorted.map(country => {
@@ -578,6 +576,8 @@ class RynokTerminal {
       `;
     }
 
+    const formatRank = (rank) => rank === undefined ? 'Нет данных' : `Ранг #${rank}`;
+
     bodyEl.innerHTML = `
       ${statusAlertHtml}
       <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
@@ -613,7 +613,7 @@ class RynokTerminal {
           <div class="dossier-stat-label">Военный потенциал</div>
           <div class="dossier-stat-value">
             <span>Вооруженные силы</span>
-            <span class="dossier-rank-pill">Ранг #${stats.ranks.military}</span>
+            <span class="dossier-rank-pill">${formatRank(stats.ranks.military)}</span>
           </div>
         </div>
 
@@ -621,7 +621,7 @@ class RynokTerminal {
           <div class="dossier-stat-label">Безопасность граждан</div>
           <div class="dossier-stat-value">
             <span>Правопорядок</span>
-            <span class="dossier-rank-pill">Ранг #${stats.ranks.security}</span>
+            <span class="dossier-rank-pill">${formatRank(stats.ranks.security)}</span>
           </div>
         </div>
 
@@ -629,7 +629,7 @@ class RynokTerminal {
           <div class="dossier-stat-label">Уровень образования</div>
           <div class="dossier-stat-value">
             <span>Наука и кадры</span>
-            <span class="dossier-rank-pill">Ранг #${stats.ranks.education}</span>
+            <span class="dossier-rank-pill">${formatRank(stats.ranks.education)}</span>
           </div>
         </div>
 
@@ -637,7 +637,7 @@ class RynokTerminal {
           <div class="dossier-stat-label">Здравоохранение</div>
           <div class="dossier-stat-value">
             <span>Медицинская система</span>
-            <span class="dossier-rank-pill">Ранг #${stats.ranks.medicine}</span>
+            <span class="dossier-rank-pill">${formatRank(stats.ranks.medicine)}</span>
           </div>
         </div>
 
@@ -645,7 +645,7 @@ class RynokTerminal {
           <div class="dossier-stat-label">Средний IQ</div>
           <div class="dossier-stat-value">
             <span>Интеллектуальный индекс</span>
-            <span class="dossier-rank-pill">Ранг #${stats.ranks.iq}</span>
+            <span class="dossier-rank-pill">${formatRank(stats.ranks.iq)}</span>
           </div>
         </div>
 
@@ -653,7 +653,7 @@ class RynokTerminal {
           <div class="dossier-stat-label">Индекс счастья</div>
           <div class="dossier-stat-value">
             <span>Благополучие</span>
-            <span class="dossier-rank-pill">Ранг #${stats.ranks.happiness}</span>
+            <span class="dossier-rank-pill">${formatRank(stats.ranks.happiness)}</span>
           </div>
         </div>
 
@@ -661,7 +661,7 @@ class RynokTerminal {
           <div class="dossier-stat-label">Продолжительность жизни</div>
           <div class="dossier-stat-value">
             <span>Долголетие</span>
-            <span class="dossier-rank-pill">Ранг #${stats.ranks.lifeExpectancy}</span>
+            <span class="dossier-rank-pill">${formatRank(stats.ranks.lifeExpectancy)}</span>
           </div>
         </div>
       </div>

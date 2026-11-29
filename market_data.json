@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated": 1795961672978,
+  "last_updated": 1795962065439,
   "genesis_timestamp": 1790267976000,
   "currencies": {
     "ETH": {
@@ -10879,6 +10879,39 @@
           "event_title": "6-й тур чемпионата: дерби и матчи групп"
         }
       ]
+    },
+    "ADM": {
+      "current_anchor": {
+        "timestamp": 1795962060000,
+        "price": 50,
+        "base_price": 50,
+        "drift": 0,
+        "volatility": 0,
+        "decay": 0.95
+      },
+      "history_anchors": []
+    },
+    "PRN": {
+      "current_anchor": {
+        "timestamp": 1795962060000,
+        "price": 18,
+        "base_price": 18,
+        "drift": 0,
+        "volatility": 0,
+        "decay": 0.95
+      },
+      "history_anchors": []
+    },
+    "TSH": {
+      "current_anchor": {
+        "timestamp": 1795962060000,
+        "price": 10,
+        "base_price": 10,
+        "drift": 0,
+        "volatility": 0,
+        "decay": 0.95
+      },
+      "history_anchors": []
     }
   },
   "events": [

@@ -57,7 +57,7 @@ const state: MarketDataState = {
       id: 'genesis',
       timestamp: genesisTimestamp,
       title: 'Официальный запуск единой биржи государств',
-      raw_text: 'Комитет центральных банков зафиксировал официальные стартовые котировки 23 национальных валют.',
+      raw_text: `Комитет центральных банков зафиксировал официальные стартовые котировки. Число валют: ${Object.keys(currencies).length}.`,
       impacts: []
     }
   ]
